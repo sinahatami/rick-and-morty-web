@@ -1,5 +1,6 @@
 import { Dna, Globe, MapPin } from 'lucide-react';
 
+import { FavoriteButton } from '~/components/controls/FavoriteButton';
 import { Badge } from '~/components/data-display/Badge';
 import { Card, CardLink } from '~/components/data-display/Card';
 import { CardInfoRow } from '~/components/data-display/CardInfoRow';
@@ -34,6 +35,9 @@ export function CharacterCard({ character, priority = false }: CharacterCardProp
         <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <div className="absolute top-3 left-3 z-10">
           <StatusBadge status={character.status} />
+        </div>
+        <div className="absolute top-3 right-3">
+          <FavoriteButton kind="character" id={character.id} name={character.name} />
         </div>
       </div>
 

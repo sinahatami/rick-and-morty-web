@@ -1,5 +1,6 @@
 import { Activity, Dna, Ghost, type LucideIcon, Skull } from 'lucide-react';
 
+import { FavoriteButton } from '~/components/controls/FavoriteButton';
 import { RemoteImage } from '~/components/data-display/RemoteImage';
 import { StatusBadge } from '~/components/data-display/StatusBadge';
 import { type Character, type CharacterStatus } from '~/lib/api/types';
@@ -39,6 +40,10 @@ export function CharacterIdentityCard({ character }: { character: Character }) {
 
       <div className="relative overflow-hidden rounded-[1.8rem] border border-gray-100 bg-white p-6 shadow-xl">
         <div className="absolute inset-x-0 top-0 h-2 bg-linear-to-r from-primary via-secondary to-primary" />
+
+        <div className="absolute top-5 right-5">
+          <FavoriteButton kind="character" id={character.id} name={character.name} />
+        </div>
 
         <div className="flex flex-col items-center pt-4">
           <div className="relative mb-6 h-64 w-64">

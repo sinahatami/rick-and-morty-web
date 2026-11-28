@@ -1,5 +1,6 @@
 import { Calendar, Globe, MapPin, Zap } from 'lucide-react';
 
+import { FavoriteButton } from '~/components/controls/FavoriteButton';
 import { Badge } from '~/components/data-display/Badge';
 import { DetailCard } from '~/components/data-display/DetailCard';
 import { StatCard } from '~/components/data-display/StatCard';
@@ -36,9 +37,17 @@ export function LocationDetail({ location, residentIds, initialResidents }: Loca
               </span>
             </div>
 
-            <h1 className="text-4xl leading-tight font-black tracking-tight text-ink md:text-5xl">
-              {location.name}
-            </h1>
+            <div className="flex items-start gap-4">
+              <h1 className="text-4xl leading-tight font-black tracking-tight text-ink md:text-5xl">
+                {location.name}
+              </h1>
+              <FavoriteButton
+                kind="location"
+                id={location.id}
+                name={location.name}
+                className="mt-1.5 md:mt-2.5"
+              />
+            </div>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 import { Calendar, Hash, MonitorPlay } from 'lucide-react';
 
+import { FavoriteButton } from '~/components/controls/FavoriteButton';
 import { Badge } from '~/components/data-display/Badge';
 import { Card, CardLink } from '~/components/data-display/Card';
 import { CardIcon } from '~/components/data-display/CardIcon';
@@ -22,7 +23,11 @@ export function EpisodeCard({ episode }: { episode: Episode }) {
         />
         <div className="relative mb-4 flex items-start justify-between">
           <CardIcon icon={MonitorPlay} />
-          <Badge label={`Season ${season}`} />
+          <div className="flex items-center gap-2">
+            {/* Tighter than the default: in the compact grid of a character page the card is only ~230px wide. */}
+            <Badge label={`Season ${season}`} className="px-2 tracking-wider whitespace-nowrap" />
+            <FavoriteButton kind="episode" id={episode.id} name={episode.name} />
+          </div>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import { Earth, Globe, MapPin, Users } from 'lucide-react';
 
+import { FavoriteButton } from '~/components/controls/FavoriteButton';
 import { Badge } from '~/components/data-display/Badge';
 import { Card, CardLink } from '~/components/data-display/Card';
 import { CardInfoRow } from '~/components/data-display/CardInfoRow';
@@ -22,7 +23,10 @@ export function LocationCard({ location }: { location: Location }) {
               aria-hidden="true"
             />
           </div>
-          <Badge icon={MapPin} label={`Sector ${location.id}`} />
+          <div className="flex items-center gap-2">
+            <Badge icon={MapPin} label={`Sector ${location.id}`} />
+            <FavoriteButton kind="location" id={location.id} name={location.name} />
+          </div>
         </div>
 
         <h2 className="mb-2 line-clamp-1 text-xl font-black text-gray-900 transition-colors duration-200 group-hover:text-theme-ink">
