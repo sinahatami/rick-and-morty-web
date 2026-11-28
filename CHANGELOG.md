@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/sinahatami/rick-and-morty-web/compare/v1.5.0...v1.5.1) (2026-11-28)
+
+### Bug Fixes
+
+* **shared:** keep the second line of a highlighted search result readable ([#10](https://github.com/sinahatami/rick-and-morty-web/issues/10)) ([461522f](https://github.com/sinahatami/rick-and-morty-web/commit/461522f01c68fdd0e97759c0978b9c9ea5f7ee70))
+
 # [1.5.0](https://github.com/sinahatami/rick-and-morty-web/compare/v1.4.1...v1.5.0) (2026-11-28)
 
 ### Features
