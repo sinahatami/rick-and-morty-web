@@ -7,6 +7,18 @@ test('the home page lists characters', async ({ openApp, page }) => {
   await expect(page.getByRole('link', { name: 'Rick Sanchez' })).toBeVisible();
 });
 
+test('/characters/ shows the character list instead of a 404', async ({ page }) => {
+  const response = await page.goto('/characters/');
+
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1, name: 'Characters' })).toBeVisible();
+  await expect(page.getByTestId('nav-characters')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /^https?:\/\/[^/]+(\/[^/]+)?\/$/,
+  );
+});
+
 test('the main navigation switches between the three sections', async ({ openApp, page }) => {
   await openApp('/');
 

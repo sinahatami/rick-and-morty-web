@@ -9,6 +9,7 @@ const PAGES = [
   '/episodes/1/',
   '/?status=Alive&name=Rick',
   '/episodes/?season=S01',
+  '/characters/',
 ];
 
 // A hydration mismatch, a failed request or an uncaught exception shows up here long before a user reports it.
