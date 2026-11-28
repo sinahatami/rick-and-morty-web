@@ -1,14 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
+import { PAGES } from './support/pages';
 import { expect, test } from './support/test';
-
-const PAGES = [
-  { name: 'characters', path: '/', heading: 'Characters' },
-  { name: 'locations', path: '/locations/', heading: 'Multiverse Locations' },
-  { name: 'episodes', path: '/episodes/', heading: 'Episodes' },
-  { name: 'a character', path: '/characters/1/', heading: 'Rick Sanchez' },
-  { name: 'a location', path: '/locations/1/', heading: 'Earth (C-137)' },
-  { name: 'an episode', path: '/episodes/1/', heading: 'Pilot' },
-];
 
 // Dark mode follows the system preference, so emulating it is enough to audit the dark palette.
 for (const colorScheme of ['light', 'dark'] as const) {
