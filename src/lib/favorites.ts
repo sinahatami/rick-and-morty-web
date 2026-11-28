@@ -103,6 +103,58 @@ export function toggleFavorite(kind: FavoriteKind, id: number) {
   save({ ...current, [kind]: next });
 }
 
+/** How many favorites there are in all. */
+export function countFavorites(favorites: Favorites): number {
+  return favorites.character.length + favorites.location.length + favorites.episode.length;
+}
+
+/** Adds all of these to the favorites; what is already one stays as it is. */
+export function addFavorites(more: Favorites) {
+  const current = getFavorites();
+
+  save({
+    character: cleanIds([...current.character, ...more.character]),
+    location: cleanIds([...current.location, ...more.location]),
+    episode: cleanIds([...current.episode, ...more.episode]),
+  });
+}
+
+// A link carries the ids themselves, so it has to stay short, and one written by hand has to stay
+// harmless. No real list comes close to this: nobody hearts 200 characters.
+export const MAX_SHARED_IDS = 200;
+
+const KINDS: readonly FavoriteKind[] = ['character', 'location', 'episode'];
+
+/** The query string of a link to these favorites, `character=1,2&location=3`; empty kinds are left out. */
+export function serializeFavorites(favorites: Favorites): string {
+  return KINDS.filter(kind => favorites[kind].length > 0)
+    .map(kind => `${kind}=${favorites[kind].slice(0, MAX_SHARED_IDS).join(',')}`)
+    .join('&');
+}
+
+/**
+ * The favorites a link carries, or `null` when it carries none. Anyone can write a link, so only
+ * plain positive whole numbers count; each kind is de-duplicated, sorted and capped, and anything
+ * else in the query string is ignored.
+ */
+export function parseSharedFavorites(search: string): Favorites | null {
+  const params = new URLSearchParams(search);
+  const read = (kind: FavoriteKind) =>
+    cleanIds(
+      (params.get(kind) ?? '')
+        .split(',')
+        .filter(part => /^[1-9]\d*$/.test(part))
+        .map(Number),
+    ).slice(0, MAX_SHARED_IDS);
+
+  const shared: Favorites = {
+    character: read('character'),
+    location: read('location'),
+    episode: read('episode'),
+  };
+  return countFavorites(shared) > 0 ? shared : null;
+}
+
 /**
  * Calls `onChange` whenever the favorites change: in this tab (the `storage` event only reaches
  * the other tabs) and in any other tab of the same browser.

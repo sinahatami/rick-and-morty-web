@@ -5,7 +5,7 @@ import { expect, test } from './support/test';
 // Dark mode follows the system preference, so emulating it is enough to audit the dark palette.
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const auditedPage of PAGES) {
-    const { path, heading, saved } = auditedPage;
+    const { path, heading, saved, settled = [] } = auditedPage;
     const title = auditTitle(
       auditedPage,
       `has no detectable accessibility violations (${colorScheme})`,
@@ -22,6 +22,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expect(
           page.getByRole('button', { name: /^Favorite /, pressed: true }).first(),
         ).toBeVisible();
+      }
+      for (const card of settled) {
+        await expect(page.getByRole('link', { name: card, exact: true })).toBeVisible();
       }
       // Let the staggered entry animations finish, otherwise colors are measured mid-fade.
       await page.waitForTimeout(1_000);

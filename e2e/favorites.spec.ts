@@ -343,3 +343,121 @@ test.describe('storage that cannot be trusted', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('sharing favorites', () => {
+  const SAVED = { character: [1, 2], location: [3], episode: [1] };
+  const SHARE_PATH = '/favorites/?character=1,2&location=3&episode=1';
+  const originOf = (page: Page) => new URL(page.url()).origin;
+
+  test('copies a link that carries the favorites', async ({ openApp, page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await seedFavorites(page, SAVED);
+    await openApp('/favorites/');
+
+    await page.getByRole('button', { name: 'Copy link to share' }).click();
+
+    await expect(page.getByRole('button', { name: 'Link copied' })).toBeVisible();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(link).toBe(`${originOf(page)}${SHARE_PATH}`);
+  });
+
+  test('shows the link to copy by hand when the browser does not allow copying', async ({
+    openApp,
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: () => Promise.reject(new DOMException('Denied', 'NotAllowedError')) },
+      });
+    });
+    await seedFavorites(page, SAVED);
+    await openApp('/favorites/');
+
+    await page.getByRole('button', { name: 'Copy link to share' }).click();
+
+    const field = page.getByLabel(/copy this link instead/i);
+    await expect(field).toHaveValue(`${originOf(page)}${SHARE_PATH}`);
+    await expect(field).toBeFocused();
+  });
+
+  test('offers nothing to share while nothing is saved', async ({ openApp, page }) => {
+    await openApp('/favorites/');
+
+    await expect(page.getByRole('heading', { name: 'No favorites yet' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Copy link to share' })).toHaveCount(0);
+  });
+
+  test('opens a shared list without touching one’s own', async ({ openApp, page }) => {
+    await openApp(SHARE_PATH);
+
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'A list shared with you' }),
+    ).toBeVisible();
+    await expect(page.getByText(/^4 favorites, not in your browser yet/)).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Shared favorites' })).toBeVisible();
+    for (const name of ['Rick Sanchez', 'Morty Smith', 'Citadel of Ricks', 'Pilot']) {
+      await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+      await expect(heart(page, name)).toHaveAttribute('aria-pressed', 'false');
+    }
+    await expect(page.getByRole('button', { name: 'Copy link to share' })).toHaveCount(0);
+    expect(await storedFavorites(page)).toBe('nothing stored');
+  });
+
+  test('saves the whole list next to one’s own and shows the result', async ({ openApp, page }) => {
+    await seedFavorites(page, { character: [4], location: [], episode: [] });
+    await openApp(SHARE_PATH);
+    await expect(page.getByRole('link', { name: 'Pilot', exact: true })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Save all to my favorites' }).click();
+
+    await expect(page).toHaveURL(/\/favorites\/$/);
+    await expect(page.getByRole('heading', { name: 'A list shared with you' })).toHaveCount(0);
+    for (const name of ['Rick Sanchez', 'Morty Smith', 'Beth Smith', 'Citadel of Ricks', 'Pilot']) {
+      await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+    }
+    await expect
+      .poll(() => storedFavorites(page))
+      .toBe('{"character":[1,2,4],"location":[3],"episode":[1]}');
+    await expect(page.getByText('Saved 4 favorites to your favorites.')).toBeVisible();
+    // The button that was pressed is gone: the keyboard stays on the page's list.
+    await expect(page.getByRole('region', { name: 'Saved favorites' })).toBeFocused();
+  });
+
+  test('goes back to one’s own list without saving anything', async ({ openApp, page }) => {
+    await openApp(SHARE_PATH);
+
+    await page.getByRole('link', { name: 'Back to my favorites' }).click();
+
+    await expect(page).toHaveURL(/\/favorites\/$/);
+    await expect(page.getByRole('heading', { name: 'No favorites yet' })).toBeVisible();
+    expect(await storedFavorites(page)).toBe('nothing stored');
+  });
+
+  test('lets a visitor keep a single item of a shared list', async ({ openApp, page }) => {
+    await openApp(SHARE_PATH);
+    await expect(page.getByRole('link', { name: 'Rick Sanchez', exact: true })).toBeVisible();
+
+    await heart(page, 'Rick Sanchez').click();
+
+    await expect(heart(page, 'Rick Sanchez')).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => storedFavorites(page)).toContain('"character":[1]');
+    // It is still the shared list that is on screen.
+    await expect(page.getByRole('heading', { name: 'A list shared with you' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Morty Smith', exact: true })).toBeVisible();
+  });
+
+  test('ignores a link that is not a list of ids, and tidies one that is', async ({
+    openApp,
+    page,
+  }) => {
+    await openApp('/favorites/?character=abc,-1,0&location=%20');
+
+    await expect(page.getByRole('heading', { name: 'No favorites yet' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'A list shared with you' })).toHaveCount(0);
+
+    await openApp('/favorites/?character=2,1,2,x,1');
+
+    await expect(page.getByText(/^2 favorites, not in your browser yet/)).toBeVisible();
+  });
+});

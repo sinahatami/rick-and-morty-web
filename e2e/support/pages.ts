@@ -7,6 +7,8 @@ export interface AuditedPage {
   heading: string;
   /** Saves favorites before the page loads, so the pressed hearts (and the favorites list) are audited. */
   saved?: boolean;
+  /** Cards (by name) that must be on screen before the page is audited, when they load after the heading. */
+  settled?: string[];
 }
 
 /** One page of each type, with and without saved favorites: a pressed heart looks different. */
@@ -25,6 +27,13 @@ export const PAGES: AuditedPage[] = [
   { name: 'a location', path: '/locations/1/', heading: 'Earth (C-137)', saved: true },
   { name: 'an episode', path: '/episodes/1/', heading: 'Pilot', saved: true },
   { name: 'favorites', path: '/favorites/', heading: 'Favorites', saved: true },
+  {
+    name: 'a shared list of favorites',
+    path: '/favorites/?character=1,2&location=1,3&episode=1,2',
+    heading: 'Favorites',
+    saved: true,
+    settled: ['Rick Sanchez', 'Earth (C-137)', 'Pilot'],
+  },
 ];
 
 const SAVED_FAVORITES = { character: [1, 2], location: [1, 3], episode: [1, 2] };

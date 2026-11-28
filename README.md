@@ -22,7 +22,9 @@ character, location and episode page is generated at build time and hosted on Gi
   episodes, downloaded only when it is first opened.
 - **Favorites.** A heart on every character, location and episode saves it to the `/favorites/` page. The
   list lives in the browser's `localStorage` (the site is static, there are no accounts), stays in sync
-  between tabs and never leaves the device.
+  between tabs and never leaves the device unless its owner shares it: "Copy link to share" puts the ids in
+  the address (`/favorites/?character=1,2&location=3`), and whoever opens it sees that list and can save it
+  to their own.
 - **Three themes, one design system.** Characters are green, locations blue, episodes orange. The colors are
   CSS variables selected with `data-theme`, so components never pass colors around.
 - **Accessible by default.** Semantic landmarks, a skip link, keyboard-friendly cards and dialogs, AA color
