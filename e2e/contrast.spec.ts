@@ -52,6 +52,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
       expect(await findLowContrastText(page)).toEqual([]);
     });
+
+    test('the text of a highlighted search result is readable', async ({ openApp, page }) => {
+      await openApp('/');
+      await page.getByRole('button', { name: /Universal Search/ }).click();
+      const result = page.getByRole('option', { name: /Rick Sanchez/ });
+      // Pointing at a result highlights the whole row, including its second line.
+      await result.hover();
+      await expect(result).toHaveAttribute('aria-selected', 'true');
+      await waitForAnimations(page);
+
+      expect(await findLowContrastText(page)).toEqual([]);
+    });
   });
 }
 

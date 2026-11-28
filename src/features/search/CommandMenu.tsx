@@ -86,14 +86,14 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                 key={character.id}
                 value={`character-${character.name}-${character.id}`}
                 onSelect={() => go(ROUTES.characters.detail(character.id))}
-                className="flex cursor-pointer items-center gap-3 py-2"
+                className="group flex cursor-pointer items-center gap-3 py-2"
               >
                 <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-gray-200">
                   <RemoteImage src={character.image} alt="" className="object-cover" sizes="32px" />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-bold">{character.name}</span>
-                  <span className="text-xs text-gray-600">
+                  <span className="text-xs text-gray-600 group-hover:text-accent-foreground group-data-[selected=true]:text-accent-foreground">
                     {character.species} • {character.status}
                   </span>
                 </div>
@@ -109,14 +109,14 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                 key={location.id}
                 value={`location-${location.name}-${location.id}`}
                 onSelect={() => go(ROUTES.locations.detail(location.id))}
-                className="flex cursor-pointer items-center gap-3 py-2"
+                className="group flex cursor-pointer items-center gap-3 py-2"
               >
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100">
                   <Map className="h-4 w-4 text-blue-700" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-bold">{location.name}</span>
-                  <span className="text-xs text-gray-600">
+                  <span className="text-xs text-gray-600 group-hover:text-accent-foreground group-data-[selected=true]:text-accent-foreground">
                     {location.type} • {location.dimension}
                   </span>
                 </div>
@@ -132,14 +132,14 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                 key={episode.id}
                 value={`episode-${episode.name}-${episode.id}`}
                 onSelect={() => go(ROUTES.episodes.detail(episode.id))}
-                className="flex cursor-pointer items-center gap-3 py-2"
+                className="group flex cursor-pointer items-center gap-3 py-2"
               >
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-100">
                   <Film className="h-4 w-4 text-orange-800" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-bold">{episode.name}</span>
-                  <span className="text-xs text-gray-600">
+                  <span className="text-xs text-gray-600 group-hover:text-accent-foreground group-data-[selected=true]:text-accent-foreground">
                     {episode.episode} • {formatDate(episode.air_date)}
                   </span>
                 </div>
