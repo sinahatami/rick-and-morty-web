@@ -49,7 +49,7 @@ export function FilterSelect({ label, value, options, onChange }: FilterSelectPr
         <SelectContent className="rounded-2xl border-2 border-gray-100 bg-white p-1 shadow-xl">
           <SelectItem
             value="all"
-            className="cursor-pointer rounded-xl font-bold text-gray-600 focus:bg-gray-50"
+            className="cursor-pointer rounded-xl font-bold text-gray-600 focus:bg-gray-50 focus:text-gray-900"
           >
             Any {label}
           </SelectItem>
@@ -57,7 +57,7 @@ export function FilterSelect({ label, value, options, onChange }: FilterSelectPr
             <SelectItem
               key={option}
               value={option}
-              className="cursor-pointer rounded-xl font-bold text-gray-900 focus:bg-gray-50"
+              className="cursor-pointer rounded-xl font-bold text-gray-900 focus:bg-gray-50 focus:text-gray-900"
             >
               {option}
             </SelectItem>

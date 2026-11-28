@@ -21,7 +21,8 @@
   --color-accent: #ff9800;
   --color-accent-light: #ffb74d;
   --color-accent-dark: #f57c00;
-  --color-accent-foreground: #ffffff;
+  /* Dark ink: white on the orange accent is only 2.2:1 (highlighted search and dropdown items). */
+  --color-accent-foreground: #0b1e2d;
 
   --color-destructive: #ef4444;
   --color-destructive-foreground: #ffffff;
