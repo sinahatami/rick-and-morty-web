@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/sinahatami/rick-and-morty-web/compare/v1.4.0...v1.4.1) (2026-11-28)
+
+### Bug Fixes
+
+* **shared:** fix low-contrast highlight states and add a contrast audit ([#8](https://github.com/sinahatami/rick-and-morty-web/issues/8)) ([cfdfcbf](https://github.com/sinahatami/rick-and-morty-web/commit/cfdfcbf2778629f9f4c3193c93af3a7d75f44459))
+
 # [1.4.0](https://github.com/sinahatami/rick-and-morty-web/compare/v1.3.2...v1.4.0) (2026-11-28)
 
 ### Features
