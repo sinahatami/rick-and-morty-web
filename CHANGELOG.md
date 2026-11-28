@@ -1,3 +1,9 @@
+# [1.4.0](https://github.com/sinahatami/rick-and-morty-web/compare/v1.3.2...v1.4.0) (2026-11-28)
+
+### Features
+
+* **shared:** add dark mode, serve /characters/, fix filter labels ([#7](https://github.com/sinahatami/rick-and-morty-web/issues/7)) ([cafa529](https://github.com/sinahatami/rick-and-morty-web/commit/cafa529f04656cd8472b9b9abb8bc02f0f3e431f))
+
 ## [1.3.2](https://github.com/sinahatami/rick-and-morty-web/compare/v1.3.1...v1.3.2) (2026-11-28)
 
 ### Bug Fixes
