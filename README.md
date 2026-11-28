@@ -151,9 +151,11 @@ means copying one.
   filters, deep links, detail pages (including with JavaScript disabled), the search dialog, rate-limited
   responses, console and hydration errors, and an axe accessibility audit of every page type.
 - **Lighthouse CI** audits the production build. Accessibility must be 1.0; performance, best practices and SEO
-  have a 0.9 target. Locally, on Lighthouse's throttled mobile profile, accessibility, best practices and SEO
-  score 100 and performance is about 0.88. The favorites page is `noindex` by design, so it is not
-  held to the SEO target.
+  have a 0.9 target. Locally, on Lighthouse's throttled mobile profile, accessibility and best practices score
+  100 everywhere and SEO scores 100 on the list pages. Performance is 0.93 to 0.97 on the list pages (their
+  largest paint is the banner image, which the simulated slow network puts at about 2.5 to 3 seconds, however
+  small the file) and 1.0 on the favorites page, whose largest paint is text in the static HTML; that page has
+  a 0.98 target. It is `noindex` by design, so it is not held to the SEO target.
 
 ## Continuous integration and delivery
 

@@ -4,7 +4,8 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 import { useMemo } from 'react';
 
-import banner from '~/assets/images/character-banner.webp';
+import large from '~/assets/images/character-banner.webp';
+import small from '~/assets/images/character-banner-small.webp';
 import { FilterPanel } from '~/components/controls/FilterPanel';
 import { SearchBar } from '~/components/controls/SearchBar';
 import { PageSubtitle } from '~/components/layout/PageSubtitle';
@@ -24,6 +25,8 @@ const ActiveFilterTags = dynamic(
 /** How many cards are visible without scrolling, so their images are preloaded. */
 const PRIORITY_CARDS = 4;
 
+const BANNER = { small, large };
+
 export function CharacterList({ initialPage }: { initialPage: Paginated<Character> }) {
   const { filters, setFilters, searchQuery, setSearchQuery, reset } =
     useUrlFilters(parseCharacterFilters);
@@ -41,7 +44,7 @@ export function CharacterList({ initialPage }: { initialPage: Paginated<Characte
   return (
     <ResourcePageLayout
       title="Characters"
-      banner={banner}
+      banner={BANNER}
       subtitle={
         <PageSubtitle
           prefix="Exploring"

@@ -4,7 +4,8 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import dynamic from 'next/dynamic';
 import { useMemo } from 'react';
 
-import banner from '~/assets/images/episode-banner.webp';
+import large from '~/assets/images/episode-banner.webp';
+import small from '~/assets/images/episode-banner-small.webp';
 import { FilterPanel } from '~/components/controls/FilterPanel';
 import { SearchBar } from '~/components/controls/SearchBar';
 import { PageSubtitle } from '~/components/layout/PageSubtitle';
@@ -21,6 +22,8 @@ const ActiveFilterTags = dynamic(
   { ssr: false },
 );
 
+const BANNER = { small, large };
+
 export function EpisodeList({ initialPage }: { initialPage: Paginated<Episode> }) {
   const { filters, setFilters, searchQuery, setSearchQuery, reset } =
     useUrlFilters(parseEpisodeFilters);
@@ -36,7 +39,7 @@ export function EpisodeList({ initialPage }: { initialPage: Paginated<Episode> }
   return (
     <ResourcePageLayout
       title="Episodes"
-      banner={banner}
+      banner={BANNER}
       subtitle={
         <PageSubtitle
           prefix="Archived"
