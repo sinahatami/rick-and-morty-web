@@ -9,6 +9,7 @@ import { Providers } from '~/components/layout/Providers';
 import { SiteFooter } from '~/components/layout/SiteFooter';
 import { SiteHeader } from '~/components/layout/SiteHeader';
 import { ThemeScope } from '~/components/layout/ThemeScope';
+import { COLOR_MODE_SCRIPT } from '~/lib/color-mode';
 import { absoluteUrl, siteConfig } from '~/lib/site';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -35,7 +36,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    // `data-mode` is set by the inline script before hydration, hence `suppressHydrationWarning`.
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: COLOR_MODE_SCRIPT }} />
+      </head>
       <body>
         <Providers>
           <ThemeScope>

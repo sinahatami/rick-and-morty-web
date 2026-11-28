@@ -36,7 +36,7 @@ export function MobileMenu({ isOpen, onOpenChange, pathname, returnFocusTo }: Mo
       >
         <SheetHeader className="mt-4 mb-6 text-left">
           <SheetTitle className="flex items-center gap-2 text-xl font-black tracking-widest text-primary-ink uppercase">
-            <Image src={logo} alt="" width={28} height={26} />
+            <Image src={logo} alt="" width={28} height={26} className="dark:invert" />
             Portal Menu
           </SheetTitle>
           <SheetDescription className="sr-only">Navigate between sections.</SheetDescription>

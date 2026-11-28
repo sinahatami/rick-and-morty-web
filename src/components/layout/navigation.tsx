@@ -63,7 +63,7 @@ export function NavLink({ item, active, variant, onNavigate }: NavLinkProps) {
           : 'w-full justify-center gap-3 px-4 py-4 text-lg font-semibold',
         active
           ? 'bg-theme/10 font-bold text-theme-ink'
-          : 'text-gray-600 hover:bg-gray-50 hover:text-black',
+          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-950',
       )}
     >
       <Icon className={variant === 'desktop' ? 'h-4 w-4' : 'h-5 w-5'} aria-hidden="true" />

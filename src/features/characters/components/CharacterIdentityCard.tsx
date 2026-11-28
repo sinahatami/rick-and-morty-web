@@ -63,7 +63,7 @@ export function CharacterIdentityCard({ character }: { character: Character }) {
             </div>
           </div>
 
-          <h1 className="mb-2 text-center text-3xl leading-none font-black tracking-tight text-slate-900 md:text-4xl">
+          <h1 className="mb-2 text-center text-3xl leading-none font-black tracking-tight text-gray-900 md:text-4xl">
             {character.name}
           </h1>
 
