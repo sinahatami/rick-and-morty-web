@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import logo from '~/assets/images/logo.webp';
+import { ColorModeToggle } from '~/components/controls/ColorModeToggle';
 import { ROUTES } from '~/lib/routes';
 
 import { Container } from './Container';
@@ -57,7 +58,7 @@ export function SiteHeader() {
       <Container>
         <div className="flex h-16 items-center justify-between">
           <Link href={ROUTES.home} aria-label="Rick and Morty Explorer: home">
-            <Image src={logo} alt="" width={42} height={39} priority />
+            <Image src={logo} alt="" width={42} height={39} priority className="dark:invert" />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-2 md:flex">
@@ -69,7 +70,7 @@ export function SiteHeader() {
                 variant="desktop"
               />
             ))}
-            <div className="ml-4 border-l border-gray-200 pl-4">
+            <div className="ml-4 flex items-center gap-2 border-l border-gray-200 pl-4">
               <button
                 type="button"
                 onClick={openSearch}
@@ -83,10 +84,12 @@ export function SiteHeader() {
                   <span className="text-xs">⌘</span>K
                 </kbd>
               </button>
+              <ColorModeToggle />
             </div>
           </nav>
 
           <div className="flex items-center gap-1 md:hidden">
+            <ColorModeToggle />
             <button
               type="button"
               onClick={openSearch}

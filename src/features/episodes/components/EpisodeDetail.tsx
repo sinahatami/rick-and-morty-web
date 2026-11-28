@@ -41,7 +41,7 @@ export function EpisodeDetail({ episode, characterIds, initialCast }: EpisodeDet
             </h1>
           </div>
 
-          <div className="flex min-w-[140px] flex-col items-center justify-center rounded-2xl bg-slate-900 px-6 py-4 text-white shadow-xl">
+          <div className="flex min-w-[140px] flex-col items-center justify-center rounded-2xl bg-slate-900 px-6 py-4 text-on-dark shadow-xl">
             <span className="mb-1 text-[10px] font-bold tracking-widest text-slate-300 uppercase">
               Prod. Code
             </span>

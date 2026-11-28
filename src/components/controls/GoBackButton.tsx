@@ -21,7 +21,7 @@ export function GoBackButton({ fallbackHref, label = 'Go back' }: GoBackButtonPr
     <button
       type="button"
       onClick={goBack}
-      className="group flex items-center gap-2 text-lg font-medium text-gray-900 transition-colors hover:text-black"
+      className="group flex items-center gap-2 text-lg font-medium text-gray-900 transition-colors hover:text-gray-950"
     >
       <ArrowLeft
         className="h-5 w-5 transition-transform group-hover:-translate-x-1"

@@ -44,14 +44,14 @@ export function FilterSelect({ label, value, options, onChange }: FilterSelectPr
               : 'border-gray-100 text-gray-600 hover:border-gray-200',
           )}
         >
-          <SelectValue placeholder={`All ${label}s`} />
+          <SelectValue placeholder={`Any ${label}`} />
         </SelectTrigger>
         <SelectContent className="rounded-2xl border-2 border-gray-100 bg-white p-1 shadow-xl">
           <SelectItem
             value="all"
             className="cursor-pointer rounded-xl font-bold text-gray-600 focus:bg-gray-50"
           >
-            All {label}s
+            Any {label}
           </SelectItem>
           {options.map(option => (
             <SelectItem

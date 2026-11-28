@@ -1,6 +1,8 @@
 @import 'tailwindcss' source('../');
 @import 'tw-animate-css';
 
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
 /* ---------------------------------------------------------------------------------------------
  * Design tokens
  * ------------------------------------------------------------------------------------------- */
@@ -42,6 +44,7 @@
   --color-foreground: #0f172a;
 
   --color-ink: #0b1e2d;
+  --color-on-dark: #ffffff;
 
   --radius-lg: 0.75rem;
   --radius-md: 0.5rem;
@@ -95,6 +98,116 @@
   --theme-from: #fb923c;
   --theme-via: #fcd34d;
   --theme-to: #facc15;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Dark mode. `data-mode="dark"` is set on <html> before first paint (see `lib/color-mode.ts`).
+ *
+ * Components are written with the light palette (`bg-white`, `text-gray-600`, `border-gray-200`,
+ * `bg-red-50`, ...). Instead of a `dark:` variant on every class, the palette variables those
+ * utilities read are redefined here, so one block restyles the whole site:
+ *   - `white` is the page and card surface, the grays become dark surfaces, borders and light text;
+ *   - the status hues (red, orange, green, blue) mirror their scale: 50 <-> 950, 100 <-> 900, ...
+ * Use `text-on-dark` (not `text-white`) for text that sits on a fill that stays dark in both modes.
+ * Text pairs keep 4.5:1; the end-to-end suite runs axe in both modes.
+ * ------------------------------------------------------------------------------------------- */
+[data-mode='dark'] {
+  color-scheme: dark;
+
+  --color-white: #0d1424;
+  --color-gray-50: #151d30;
+  --color-gray-100: #1b2438;
+  --color-gray-200: #263149;
+  --color-gray-300: #37425b;
+  --color-gray-400: #8b95ab;
+  --color-gray-500: #98a2b8;
+  --color-gray-600: #b0b8ca;
+  --color-gray-700: #c6cddb;
+  --color-gray-800: #dde2ec;
+  --color-gray-900: #eef1f6;
+  --color-gray-950: #f8fafc;
+
+  --color-ink: #eef4fa;
+  --color-primary-ink: #5cd5ea;
+
+  --color-muted: #1b2438;
+  --color-muted-foreground: #9aa5ba;
+  --color-popover: #111a2e;
+  --color-popover-foreground: #e8ecf4;
+  --color-card: #111a2e;
+  --color-card-foreground: #e8ecf4;
+  --color-surface: #151d30;
+  --color-border: #263149;
+  --color-input: #2b364e;
+  --color-background: #0d1424;
+  --color-foreground: #e8ecf4;
+
+  --shadow-card: 0 2px 8px -2px rgba(0, 0, 0, 0.4), 0 1px 4px -2px rgba(0, 0, 0, 0.3);
+
+  --color-red-50: oklch(25.8% 0.092 26.042);
+  --color-red-100: oklch(39.6% 0.141 25.723);
+  --color-red-200: oklch(44.4% 0.177 26.899);
+  --color-red-300: oklch(50.5% 0.213 27.518);
+  --color-red-400: oklch(57.7% 0.245 27.325);
+  --color-red-600: oklch(70.4% 0.191 22.216);
+  --color-red-700: oklch(80.8% 0.114 19.571);
+  --color-red-800: oklch(88.5% 0.062 18.334);
+  --color-red-900: oklch(93.6% 0.032 17.717);
+  --color-red-950: oklch(97.1% 0.013 17.38);
+
+  --color-orange-50: oklch(26.6% 0.079 36.259);
+  --color-orange-100: oklch(40.8% 0.123 38.172);
+  --color-orange-200: oklch(47% 0.157 37.304);
+  --color-orange-300: oklch(55.3% 0.195 38.402);
+  --color-orange-400: oklch(64.6% 0.222 41.116);
+  --color-orange-600: oklch(75% 0.183 55.934);
+  --color-orange-700: oklch(83.7% 0.128 66.29);
+  --color-orange-800: oklch(90.1% 0.076 70.697);
+  --color-orange-900: oklch(95.4% 0.038 75.164);
+  --color-orange-950: oklch(98% 0.016 73.684);
+
+  --color-green-50: oklch(26.6% 0.065 152.934);
+  --color-green-100: oklch(39.3% 0.095 152.535);
+  --color-green-200: oklch(44.8% 0.119 151.328);
+  --color-green-300: oklch(52.7% 0.154 150.069);
+  --color-green-400: oklch(62.7% 0.194 149.214);
+  --color-green-600: oklch(79.2% 0.209 151.711);
+  --color-green-700: oklch(87.1% 0.15 154.449);
+  --color-green-800: oklch(92.5% 0.084 155.995);
+  --color-green-900: oklch(96.2% 0.044 156.743);
+  --color-green-950: oklch(98.2% 0.018 155.826);
+
+  --color-blue-50: oklch(28.2% 0.091 267.935);
+  --color-blue-100: oklch(37.9% 0.146 265.522);
+  --color-blue-200: oklch(42.4% 0.199 265.638);
+  --color-blue-300: oklch(48.8% 0.243 264.376);
+  --color-blue-400: oklch(54.6% 0.245 262.881);
+  --color-blue-600: oklch(70.7% 0.165 254.624);
+  --color-blue-700: oklch(80.9% 0.105 251.813);
+  --color-blue-800: oklch(88.2% 0.059 254.128);
+  --color-blue-900: oklch(93.2% 0.032 255.585);
+  --color-blue-950: oklch(97% 0.014 254.604);
+}
+
+/* The section inks are the text colors of each theme: lighter here, still 4.5:1 on the tints. */
+[data-mode='dark'] [data-theme='portal'],
+[data-mode='dark'][data-theme='portal'] {
+  --theme-ink: #9be58f;
+}
+
+[data-mode='dark'] [data-theme='rick'],
+[data-mode='dark'][data-theme='rick'] {
+  --theme-ink: #5ddcf0;
+}
+
+[data-mode='dark'] [data-theme='morty'],
+[data-mode='dark'][data-theme='morty'] {
+  --theme-ink: #ffb067;
+}
+
+/* Overscroll and the area behind the page follow the surface color. */
+[data-mode='dark'] body {
+  background: var(--color-white);
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -174,6 +287,11 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  [data-mode='dark'] .glass {
+    background: rgba(13, 20, 36, 0.7);
+    border-color: rgba(255, 255, 255, 0.08);
   }
 
   .page-transition-enter {
