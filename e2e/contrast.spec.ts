@@ -12,7 +12,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
 
     for (const auditedPage of PAGES) {
-      const { path, heading, saved } = auditedPage;
+      const { path, heading, saved, settled = [] } = auditedPage;
 
       test(auditTitle(auditedPage, 'text is readable'), async ({ openApp, page }) => {
         if (saved) await saveFavorites(page);
@@ -24,6 +24,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
           await expect(
             page.getByRole('button', { name: /^Favorite /, pressed: true }).first(),
           ).toBeVisible();
+        }
+        for (const card of settled) {
+          await expect(page.getByRole('link', { name: card, exact: true })).toBeVisible();
         }
         await waitForAnimations(page);
 

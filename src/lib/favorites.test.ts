@@ -1,6 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { EMPTY_FAVORITES, FAVORITES_KEY, parseFavorites } from './favorites';
+import {
+  countFavorites,
+  EMPTY_FAVORITES,
+  FAVORITES_KEY,
+  MAX_SHARED_IDS,
+  parseFavorites,
+  parseSharedFavorites,
+  serializeFavorites,
+} from './favorites';
 
 /**
  * The store keeps module state (the parsed value it cached, favorites held in memory while storage
@@ -263,5 +271,101 @@ describe('subscribeToFavorites', () => {
     writeFromAnotherTab('{"character":[2]}');
 
     expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('countFavorites', () => {
+  it('adds up every kind', () => {
+    expect(countFavorites({ character: [1, 2], location: [3], episode: [] })).toBe(3);
+    expect(countFavorites(EMPTY_FAVORITES)).toBe(0);
+  });
+});
+
+describe('addFavorites', () => {
+  it('adds to what is saved, without doubles and in order', async () => {
+    const { addFavorites, getFavorites, toggleFavorite } = await loadStore();
+    toggleFavorite('character', 5);
+    toggleFavorite('character', 1);
+
+    addFavorites({ character: [3, 1], location: [2], episode: [] });
+
+    expect(getFavorites()).toEqual({ character: [1, 3, 5], location: [2], episode: [] });
+    expect(stored()).toBe('{"character":[1,3,5],"location":[2],"episode":[]}');
+  });
+
+  it('tells the subscribers', async () => {
+    const { addFavorites, subscribeToFavorites } = await loadStore();
+    const onChange = vi.fn();
+    subscribeToFavorites(onChange);
+
+    addFavorites({ character: [1], location: [], episode: [] });
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('serializeFavorites', () => {
+  it('writes the ids of each kind, and leaves empty kinds out', () => {
+    expect(serializeFavorites({ character: [1, 2], location: [], episode: [4] })).toBe(
+      'character=1,2&episode=4',
+    );
+  });
+
+  it('is empty when nothing is saved', () => {
+    expect(serializeFavorites(EMPTY_FAVORITES)).toBe('');
+  });
+
+  it('writes no more than a link may carry', () => {
+    const many = Array.from({ length: MAX_SHARED_IDS + 50 }, (_, index) => index + 1);
+
+    const query = serializeFavorites({ character: many, location: [], episode: [] });
+
+    expect(query.split('=')[1]?.split(',')).toHaveLength(MAX_SHARED_IDS);
+  });
+});
+
+describe('parseSharedFavorites', () => {
+  it('reads what serializeFavorites wrote', () => {
+    const favorites = { character: [1, 20, 300], location: [2], episode: [3, 4] };
+
+    expect(parseSharedFavorites(`?${serializeFavorites(favorites)}`)).toEqual(favorites);
+  });
+
+  it('accepts a query string with or without the question mark', () => {
+    expect(parseSharedFavorites('character=1')).toEqual({
+      character: [1],
+      location: [],
+      episode: [],
+    });
+  });
+
+  it('is null when the link carries no favorites', () => {
+    expect(parseSharedFavorites('')).toBeNull();
+    expect(parseSharedFavorites('?name=rick&status=Alive')).toBeNull();
+    expect(parseSharedFavorites('?character=')).toBeNull();
+  });
+
+  it('keeps only plain positive whole numbers', () => {
+    const shared = parseSharedFavorites(
+      '?character=1,abc,-2,0,3.5,1e2,%20,07,99999999999999999999,4&location=x',
+    );
+
+    // "07" and "1e2" are not how an id is written, and a kind with nothing valid stays empty.
+    expect(shared).toEqual({ character: [1, 4], location: [], episode: [] });
+  });
+
+  it('removes doubles and sorts', () => {
+    expect(parseSharedFavorites('?episode=3,1,3,2,1')?.episode).toEqual([1, 2, 3]);
+  });
+
+  it('keeps no more than a link may carry', () => {
+    const ids = Array.from({ length: MAX_SHARED_IDS + 50 }, (_, index) => index + 1).join(',');
+
+    expect(parseSharedFavorites(`?character=${ids}`)?.character).toHaveLength(MAX_SHARED_IDS);
+  });
+
+  it('ignores kinds it does not know', () => {
+    expect(parseSharedFavorites('?planet=1')).toBeNull();
+    expect(parseSharedFavorites('?planet=1&episode=2')?.episode).toEqual([2]);
   });
 });
