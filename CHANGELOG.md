@@ -1,3 +1,9 @@
+# [1.5.0](https://github.com/sinahatami/rick-and-morty-web/compare/v1.4.1...v1.5.0) (2026-11-28)
+
+### Features
+
+* **shared:** add favorites with hearts and a /favorites/ page ([#9](https://github.com/sinahatami/rick-and-morty-web/issues/9)) ([fd257f2](https://github.com/sinahatami/rick-and-morty-web/commit/fd257f2b5feba5268a84aa260348c53449d9ccdf))
+
 ## [1.4.1](https://github.com/sinahatami/rick-and-morty-web/compare/v1.4.0...v1.4.1) (2026-11-28)
 
 ### Bug Fixes
