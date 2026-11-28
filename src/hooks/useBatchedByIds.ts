@@ -8,9 +8,12 @@ interface Options<T> {
   /** Identifies the list, e.g. `['character', 1, 'episodes']`. */
   queryKey: readonly unknown[];
   /** Every id of the list, in display order. */
-  ids: number[];
-  /** The first batch, already rendered on the server. */
-  initialItems: T[];
+  ids: readonly number[];
+  /**
+   * The first batch, already rendered on the server. Leave it out when the list is only known in
+   * the browser (the favorites): the first batch is then fetched like every other one.
+   */
+  initialItems?: T[];
   fetchByIds: (ids: number[], signal: AbortSignal) => Promise<T[]>;
 }
 
@@ -24,16 +27,19 @@ export function useBatchedByIds<T>({ queryKey, ids, initialItems, fetchByIds }: 
     getNextPageParam: (_lastPage, pages) =>
       pages.length * BATCH_SIZE < ids.length ? pages.length : undefined,
     // The first batch comes from the static page and related items do not change: never refetch it.
-    initialData: { pages: [initialItems], pageParams: [0] },
+    initialData: initialItems && { pages: [initialItems], pageParams: [0] },
     staleTime: Infinity,
   });
 
   return {
-    items: query.data.pages.flat(),
+    items: query.data?.pages.flat() ?? [],
     total: ids.length,
     hasMore: query.hasNextPage,
     loadMore: query.fetchNextPage,
     isLoadingMore: query.isFetchingNextPage,
+    /** The first batch is on its way (there is nothing to show yet). */
+    isLoading: query.isLoading,
     isError: query.isError,
+    retry: query.refetch,
   };
 }

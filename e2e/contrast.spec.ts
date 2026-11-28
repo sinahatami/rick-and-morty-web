@@ -1,5 +1,5 @@
 import { findLowContrastText, waitForAnimations } from './support/contrast';
-import { PAGES } from './support/pages';
+import { auditTitle, PAGES, saveFavorites } from './support/pages';
 import { expect, test } from './support/test';
 
 // axe cannot judge color contrast on translucent backgrounds (see `findLowContrastText`), which is
@@ -11,11 +11,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
     });
 
-    for (const { name, path, heading } of PAGES) {
-      test(`the text on the ${name} page is readable`, async ({ openApp, page }) => {
+    for (const auditedPage of PAGES) {
+      const { path, heading, saved } = auditedPage;
+
+      test(auditTitle(auditedPage, 'text is readable'), async ({ openApp, page }) => {
+        if (saved) await saveFavorites(page);
         await openApp(path);
         await expect(page.locator('html')).toHaveAttribute('data-mode', colorScheme);
         await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+        if (saved) {
+          // The saved state (and, on the favorites page, the saved items) arrives after hydration.
+          await expect(
+            page.getByRole('button', { name: /^Favorite /, pressed: true }).first(),
+          ).toBeVisible();
+        }
         await waitForAnimations(page);
 
         expect(await findLowContrastText(page)).toEqual([]);

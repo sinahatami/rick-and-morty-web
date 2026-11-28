@@ -79,7 +79,8 @@ export function SiteHeader() {
                 className="flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-100/50 px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
-                <span>Universal Search...</span>
+                {/* Four section links leave no room for the label between `md` and `lg`. */}
+                <span className="sr-only lg:not-sr-only">Universal Search...</span>
                 <kbd className="pointer-events-none inline-flex h-5 items-center gap-1 rounded border bg-white px-1.5 font-mono text-[10px] font-medium text-gray-600 select-none">
                   <span className="text-xs">⌘</span>K
                 </kbd>

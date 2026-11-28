@@ -35,6 +35,37 @@ test('the main navigation switches between the three sections', async ({ openApp
   await expect(page.getByRole('heading', { level: 1, name: 'Characters' })).toBeVisible();
 });
 
+test('the favorites link is part of the main navigation', async ({ openApp, page }) => {
+  await openApp('/');
+  await expect(page.getByTestId('nav-favorites')).not.toHaveAttribute('aria-current', 'page');
+
+  await page.getByTestId('nav-favorites').click();
+
+  await expect(page).toHaveURL(/\/favorites\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Favorites' })).toBeVisible();
+  await expect(page.getByTestId('nav-favorites')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByTestId('nav-characters')).not.toHaveAttribute('aria-current', 'page');
+});
+
+// Four section links, the search and the color toggle must share the header on a tablet.
+for (const width of [768, 820, 900, 1024]) {
+  test(`the header fits at ${width}px wide`, async ({ openApp, page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openApp('/');
+
+    const toggle = await page.getByRole('button', { name: 'Dark mode' }).boundingBox();
+    const search = await page.getByRole('button', { name: /Universal Search/ }).boundingBox();
+
+    expect((toggle?.x ?? width) + (toggle?.width ?? 0)).toBeLessThanOrEqual(width);
+    // A label that wraps onto two lines makes the button taller than a single line.
+    expect(search?.height).toBeLessThan(40);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
 test('the active section is marked in the navigation', async ({ openApp, page }) => {
   await openApp('/locations/');
 

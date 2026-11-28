@@ -20,6 +20,9 @@ character, location and episode page is generated at build time and hosted on Gi
   URL, so any result can be bookmarked or shared (`/?status=Alive&name=rick`).
 - **Universal search** (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>) across characters, locations and
   episodes, downloaded only when it is first opened.
+- **Favorites.** A heart on every character, location and episode saves it to the `/favorites/` page. The
+  list lives in the browser's `localStorage` (the site is static, there are no accounts), stays in sync
+  between tabs and never leaves the device.
 - **Three themes, one design system.** Characters are green, locations blue, episodes orange. The colors are
   CSS variables selected with `data-theme`, so components never pass colors around.
 - **Accessible by default.** Semantic landmarks, a skip link, keyboard-friendly cards and dialogs, AA color

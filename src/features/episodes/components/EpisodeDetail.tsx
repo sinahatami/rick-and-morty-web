@@ -1,5 +1,6 @@
 import { Calendar, MonitorPlay, Tv, Users } from 'lucide-react';
 
+import { FavoriteButton } from '~/components/controls/FavoriteButton';
 import { Badge } from '~/components/data-display/Badge';
 import { DetailCard } from '~/components/data-display/DetailCard';
 import { StatCard } from '~/components/data-display/StatCard';
@@ -36,9 +37,17 @@ export function EpisodeDetail({ episode, characterIds, initialCast }: EpisodeDet
               />
             </div>
 
-            <h1 className="text-4xl leading-tight font-black tracking-tight text-ink md:text-5xl">
-              {episode.name}
-            </h1>
+            <div className="flex items-start gap-4">
+              <h1 className="text-4xl leading-tight font-black tracking-tight text-ink md:text-5xl">
+                {episode.name}
+              </h1>
+              <FavoriteButton
+                kind="episode"
+                id={episode.id}
+                name={episode.name}
+                className="mt-1.5 md:mt-2.5"
+              />
+            </div>
           </div>
 
           <div className="flex min-w-[140px] flex-col items-center justify-center rounded-2xl bg-slate-900 px-6 py-4 text-on-dark shadow-xl">

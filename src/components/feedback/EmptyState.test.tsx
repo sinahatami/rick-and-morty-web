@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { Heart } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { EmptyState } from './EmptyState';
@@ -43,6 +44,15 @@ describe('EmptyState', () => {
     render(<EmptyState title="Empty" description="Nothing here" onAction={vi.fn()} />);
 
     expect(screen.getByRole('button', { name: 'Clear All Filters' })).toBeInTheDocument();
+  });
+
+  it('can show another icon than the filter one', () => {
+    const { container } = render(
+      <EmptyState icon={Heart} title="No favorites yet" description="Nothing saved" />,
+    );
+
+    expect(container.querySelector('svg.lucide-heart')).toBeInTheDocument();
+    expect(container.querySelector('svg.lucide-filter-x')).not.toBeInTheDocument();
   });
 
   it('has an error variant', () => {

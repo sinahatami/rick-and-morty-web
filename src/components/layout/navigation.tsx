@@ -1,4 +1,4 @@
-import { Film, type LucideIcon, Map, UsersRound } from 'lucide-react';
+import { Film, Heart, type LucideIcon, Map, UsersRound } from 'lucide-react';
 import Link from 'next/link';
 
 import { ROUTES } from '~/lib/routes';
@@ -34,6 +34,13 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Film,
     theme: 'morty',
     isActive: pathname => pathname.startsWith('/episodes'),
+  },
+  {
+    label: 'Favorites',
+    href: ROUTES.favorites,
+    icon: Heart,
+    theme: 'portal',
+    isActive: pathname => pathname.startsWith('/favorites'),
   },
 ];
 
