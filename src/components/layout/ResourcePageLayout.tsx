@@ -5,13 +5,13 @@ import { Fragment, type ReactNode, useEffect } from 'react';
 
 import { EmptyState } from '~/components/feedback/EmptyState';
 import { LoadMoreButton } from '~/components/feedback/LoadMoreButton';
-import { Skeleton } from '~/components/ui/skeleton';
 import { cn } from '~/lib/utils';
 
 import { Banner } from './Banner';
 import { Container } from './Container';
 import { Grid } from './Grid';
 import { PageHeader } from './PageHeader';
+import { ResultsSkeleton } from './ResultsSkeleton';
 
 interface ResourcePageLayoutProps<T> {
   title: string;
@@ -35,8 +35,6 @@ interface ResourcePageLayoutProps<T> {
   onLoadMore: () => void;
   emptyTitle: string;
 }
-
-const SKELETON_COUNT = 8;
 
 /** The shared shell of the three list pages: header, controls, results grid and "load more". */
 export function ResourcePageLayout<T>({
@@ -93,20 +91,7 @@ export function ResourcePageLayout<T>({
             onAction={onRetry}
           />
         ) : isInitialLoad ? (
-          <Grid aria-label="Loading results">
-            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-              <div
-                key={index}
-                className="space-y-4 rounded-2xl border border-gray-100 bg-white p-4"
-              >
-                <Skeleton className="h-[200px] w-full rounded-xl" />
-                <div className="space-y-3">
-                  <Skeleton className="h-5 w-3/4" />
-                  <Skeleton className="h-4 w-1/2" />
-                </div>
-              </div>
-            ))}
-          </Grid>
+          <ResultsSkeleton />
         ) : !hasItems ? (
           <EmptyState
             title={emptyTitle}

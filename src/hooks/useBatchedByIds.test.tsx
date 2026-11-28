@@ -99,4 +99,62 @@ describe('useBatchedByIds', () => {
     await waitFor(() => expect(result.current.isError).toBe(true));
     expect(result.current.items).toHaveLength(12);
   });
+  describe('without a first batch (a list that is only known in the browser)', () => {
+    it('fetches the first batch itself, and says so while it is on its way', async () => {
+      const fetchByIds = vi.fn(async (wanted: number[]) => itemsOf(wanted));
+
+      const { result } = renderHook(
+        () => useBatchedByIds<Item>({ queryKey: ['test', 'no-initial'], ids, fetchByIds }),
+        { wrapper },
+      );
+
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.items).toEqual([]);
+
+      await waitFor(() => expect(result.current.items).toHaveLength(12));
+      expect(result.current.isLoading).toBe(false);
+      expect(fetchByIds).toHaveBeenCalledTimes(1);
+      expect(fetchByIds.mock.calls[0]?.[0]).toEqual(ids.slice(0, 12));
+      expect(result.current.hasMore).toBe(true);
+    });
+
+    it('starts a new list when the key changes', async () => {
+      const fetchByIds = vi.fn(async (wanted: number[]) => itemsOf(wanted));
+
+      const { result, rerender } = renderHook(
+        ({ shown }: { shown: number[] }) =>
+          useBatchedByIds<Item>({
+            queryKey: ['test', 'rekey', shown.join(',')],
+            ids: shown,
+            fetchByIds,
+          }),
+        { wrapper, initialProps: { shown: [1, 2] } },
+      );
+      await waitFor(() => expect(result.current.items).toEqual(itemsOf([1, 2])));
+
+      rerender({ shown: [1, 2, 5] });
+
+      await waitFor(() => expect(result.current.items).toEqual(itemsOf([1, 2, 5])));
+      expect(fetchByIds).toHaveBeenCalledTimes(2);
+    });
+
+    it('reports a failed first batch and can try again', async () => {
+      const fetchByIds = vi
+        .fn<(wanted: number[]) => Promise<Item[]>>()
+        .mockRejectedValueOnce(new Error('boom'))
+        .mockImplementation(async wanted => itemsOf(wanted));
+
+      const { result } = renderHook(
+        () => useBatchedByIds<Item>({ queryKey: ['test', 'retry'], ids: [1, 2], fetchByIds }),
+        { wrapper },
+      );
+      await waitFor(() => expect(result.current.isError).toBe(true));
+      expect(result.current.items).toEqual([]);
+
+      await act(() => result.current.retry());
+
+      await waitFor(() => expect(result.current.items).toEqual(itemsOf([1, 2])));
+      expect(result.current.isError).toBe(false);
+    });
+  });
 });

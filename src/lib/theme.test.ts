@@ -10,6 +10,7 @@ describe('getThemeFromPathname', () => {
     ['/locations/3/', 'rick'],
     ['/episodes/', 'morty'],
     ['/episodes/11/', 'morty'],
+    ['/favorites/', 'portal'],
     ['/something-else/', 'portal'],
   ])('%s -> %s', (pathname, theme) => {
     expect(getThemeFromPathname(pathname)).toBe(theme);

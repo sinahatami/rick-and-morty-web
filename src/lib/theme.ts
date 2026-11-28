@@ -1,6 +1,9 @@
 /**
  * Characters are green (`portal`), locations blue (`rick`), episodes orange (`morty`).
  * The colors themselves live in `app/globals.css` and are applied with a `data-theme` attribute.
+ *
+ * Pages that are not a section of their own (the favorites mix all three) use `portal`, the
+ * default and the brand green; the cards on them keep the color of their own section.
  */
 export type Theme = 'portal' | 'rick' | 'morty';
 

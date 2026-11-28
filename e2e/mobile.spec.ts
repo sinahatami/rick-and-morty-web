@@ -10,6 +10,37 @@ test('the mobile menu navigates between sections', async ({ openApp, page }) => 
   await expect(page.getByRole('heading', { level: 1, name: 'Episodes' })).toBeVisible();
 });
 
+test('the mobile menu leads to the favorites', async ({ openApp, page }) => {
+  await openApp('/');
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByTestId('nav-mobile-favorites').click();
+
+  await expect(page).toHaveURL(/\/favorites\/$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Favorites' })).toBeVisible();
+});
+
+test('hearts are usable on a small screen and the favorites page does not overflow', async ({
+  openApp,
+  page,
+}) => {
+  await openApp('/');
+  await page.getByRole('button', { name: 'Favorite Rick Sanchez' }).click();
+  await expect(page.getByRole('button', { name: 'Favorite Rick Sanchez' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByTestId('nav-mobile-favorites').click();
+  await expect(page.getByRole('link', { name: 'Rick Sanchez', exact: true })).toBeVisible();
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
 test('the character grid is usable on a small screen', async ({ openApp, page }) => {
   await openApp('/');
 

@@ -13,4 +13,5 @@ export const ROUTES = {
     list: '/episodes/',
     detail: (id: number | string) => `/episodes/${id}/`,
   },
+  favorites: '/favorites/',
 } as const;

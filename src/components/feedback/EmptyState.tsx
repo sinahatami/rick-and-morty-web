@@ -1,4 +1,4 @@
-import { AlertTriangle, FilterX } from 'lucide-react';
+import { AlertTriangle, FilterX, type LucideIcon } from 'lucide-react';
 
 import { Button } from '~/components/controls/Button';
 import { cn } from '~/lib/utils';
@@ -11,6 +11,8 @@ interface EmptyStateProps {
   onAction?: () => void;
   /** Styles the state as a failure instead of "nothing found". */
   isError?: boolean;
+  /** Replaces the icon of a "nothing found" state (the filter icon fits an empty search, not an empty list). */
+  icon?: LucideIcon;
 }
 
 export function EmptyState({
@@ -19,6 +21,7 @@ export function EmptyState({
   actionLabel = 'Clear All Filters',
   onAction,
   isError = false,
+  icon: Icon = FilterX,
 }: EmptyStateProps) {
   return (
     <div
@@ -33,7 +36,7 @@ export function EmptyState({
         {isError ? (
           <AlertTriangle className="h-10 w-10 text-red-600" />
         ) : (
-          <FilterX className="h-10 w-10 text-theme-ink" />
+          <Icon className="h-10 w-10 text-theme-ink" />
         )}
       </div>
 
