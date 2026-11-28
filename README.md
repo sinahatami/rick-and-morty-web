@@ -152,7 +152,8 @@ means copying one.
   responses, console and hydration errors, and an axe accessibility audit of every page type.
 - **Lighthouse CI** audits the production build. Accessibility must be 1.0; performance, best practices and SEO
   have a 0.9 target. Locally, on Lighthouse's throttled mobile profile, accessibility, best practices and SEO
-  score 100 and performance is about 0.88.
+  score 100 and performance is about 0.88. The favorites page is `noindex` by design, so it is not
+  held to the SEO target.
 
 ## Continuous integration and delivery
 
