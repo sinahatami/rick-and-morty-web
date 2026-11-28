@@ -1,3 +1,9 @@
+## [1.5.2](https://github.com/sinahatami/rick-and-morty-web/compare/v1.5.1...v1.5.2) (2026-11-28)
+
+### Performance Improvements
+
+* **shared:** paint text first on /favorites/ and send phones smaller banners ([#12](https://github.com/sinahatami/rick-and-morty-web/issues/12)) ([a061573](https://github.com/sinahatami/rick-and-morty-web/commit/a06157304b0517d610d2ca429b56115146de7769))
+
 ## [1.5.1](https://github.com/sinahatami/rick-and-morty-web/compare/v1.5.0...v1.5.1) (2026-11-28)
 
 ### Bug Fixes
