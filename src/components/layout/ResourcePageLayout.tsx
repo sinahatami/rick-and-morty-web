@@ -1,13 +1,12 @@
 'use client';
 
-import { type StaticImageData } from 'next/image';
 import { Fragment, type ReactNode, useEffect } from 'react';
 
 import { EmptyState } from '~/components/feedback/EmptyState';
 import { LoadMoreButton } from '~/components/feedback/LoadMoreButton';
 import { cn } from '~/lib/utils';
 
-import { Banner } from './Banner';
+import { Banner, type BannerImages } from './Banner';
 import { Container } from './Container';
 import { Grid } from './Grid';
 import { PageHeader } from './PageHeader';
@@ -16,7 +15,7 @@ import { ResultsSkeleton } from './ResultsSkeleton';
 interface ResourcePageLayoutProps<T> {
   title: string;
   subtitle: ReactNode;
-  banner: StaticImageData;
+  banner: BannerImages;
   /** Search box and filter button. */
   controls: ReactNode;
   /** The chips of the filters that are applied. */
@@ -69,7 +68,7 @@ export function ResourcePageLayout<T>({
     <Container className="space-y-10 py-12">
       <div className="space-y-8">
         {/* The banner is the largest contentful paint: it must not start at opacity 0. */}
-        <Banner src={banner} />
+        <Banner {...banner} />
         <section className="animate-in space-y-8 duration-500 fade-in">
           <PageHeader
             title={title}

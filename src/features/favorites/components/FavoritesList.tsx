@@ -40,18 +40,26 @@ export function FavoritesList() {
 
   return (
     <Container className="space-y-10 py-12">
-      <PageHeader
-        title="Favorites"
-        subtitle={
-          total > 0 && (
-            <PageSubtitle
-              prefix="Keeping"
-              highlight={total.toLocaleString()}
-              suffix={total === 1 ? 'favorite close at hand' : 'favorites close at hand'}
-            />
-          )
-        }
-      />
+      <div className="space-y-4">
+        <PageHeader
+          title="Favorites"
+          subtitle={
+            total > 0 && (
+              <PageSubtitle
+                prefix="Keeping"
+                highlight={total.toLocaleString()}
+                suffix={total === 1 ? 'favorite close at hand' : 'favorites close at hand'}
+              />
+            )
+          }
+        />
+        {/* In the static HTML and the biggest text on the page, so that it, not something that only
+            appears after hydration, is the largest contentful paint. No fade-in either. */}
+        <p className="max-w-2xl text-gray-600">
+          Your favorites are saved in this browser only. Nothing is sent to a server, so they stay
+          private to this device.
+        </p>
+      </div>
 
       <div
         ref={results}
