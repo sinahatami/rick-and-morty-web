@@ -1,3 +1,9 @@
+# [1.6.0](https://github.com/sinahatami/rick-and-morty-web/compare/v1.5.2...v1.6.0) (2026-11-28)
+
+### Features
+
+* **shared:** share favorites through a link that opens the list in any browser ([#13](https://github.com/sinahatami/rick-and-morty-web/issues/13)) ([72b586e](https://github.com/sinahatami/rick-and-morty-web/commit/72b586e0fded48a78bb682cf73cff03f66382b8e))
+
 ## [1.5.2](https://github.com/sinahatami/rick-and-morty-web/compare/v1.5.1...v1.5.2) (2026-11-28)
 
 ### Performance Improvements
